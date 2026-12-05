@@ -1,59 +1,31 @@
-# AiInfraHub
+# AI Infrastructure Engineering — Daily Learning Hub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.26.
+A Neo-Brutalist, GitHub Pages-ready learning portal built with **Angular 21**, **TypeScript**, **HTML**, and **Tailwind CSS** for publishing daily materials on **AI Infrastructure Engineering**.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Header Bar**: `Learning Path`, `Docs`, `Labs`, `Contribute`, `GitHub`, `Fork`, and `Light / Dark Mode` toggle.
+- **Neo-Brutalist Bento UI**: Bold black borders, hard offset shadows, grid-paper backgrounds, lime/pink/purple accents, and full Light/Dark theme persistence.
+- **Interactive Learning Path**: 30-day curriculum roadmap with local browser progress tracking.
+- **Daily Docs & Labs**: Searchable topic filters, key engineering takeaways, and copy-ready GPU/K8s/vLLM/FSDP commands.
+- **Daily Publishing Workflow**: Automatic GitHub Pages deployment via `.github/workflows/deploy.yml` and an interactive entry generator on `/contribute`.
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Quick Start
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/` in your browser.
 
-```bash
-ng generate --help
-```
+## Publishing to GitHub Pages
 
-## Building
+1. Update your GitHub repository details in `src/app/data/site-config.ts`.
+2. Push this repository to GitHub on the `main` branch.
+3. In your GitHub repo settings, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+4. Every push to `main` automatically builds and deploys the site.
 
-To build the project run:
+## Adding Daily Learning Material
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Add new daily notes or hands-on labs to `src/app/data/learning-content.ts` (or use the built-in generator on the **Contribute** page) and push to `main`.

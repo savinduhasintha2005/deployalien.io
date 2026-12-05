@@ -1,3 +1,105 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --nb-border: #000000;
+  --nb-shadow-color: #000000;
+  --nb-surface: #ffffff;
+  --nb-surface-muted: #f5f5f2;
+  --nb-grid-line: rgba(0, 0, 0, 0.08);
+  --nb-lime: #b8f23f;
+  --nb-pink: #ff78b4;
+  --nb-purple: #7c5cff;
+  --nb-text: #0a0a0a;
+  --nb-text-muted: #4b5563;
+}
+
+.dark {
+  --nb-border: #e5e7eb;
+  --nb-shadow-color: #000000;
+  --nb-surface: #13161f;
+  --nb-surface-muted: #1b202c;
+  --nb-grid-line: rgba(255, 255, 255, 0.07);
+  --nb-lime: #b8f23f;
+  --nb-pink: #ff78b4;
+  --nb-purple: #8466ff;
+  --nb-text: #f3f4f6;
+  --nb-text-muted: #9ca3af;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .font-display {
+    font-family: 'Syne', 'Space Grotesk', sans-serif;
+  }
+}
+
+.nb-shadow {
+  box-shadow: 4px 4px 0px 0px var(--nb-shadow-color);
+}
+
+.nb-shadow-sm {
+  box-shadow: 3px 3px 0px 0px var(--nb-shadow-color);
+}
+
+.dark .nb-shadow {
+  box-shadow: 4px 4px 0px 0px #b8f23f;
+}
+
+.dark .nb-shadow-sm {
+  box-shadow: 3px 3px 0px 0px #b8f23f;
+}
+
+.nb-btn {
+  border: 2px solid var(--nb-border);
+  box-shadow: 3px 3px 0px 0px var(--nb-shadow-color);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+.dark .nb-btn {
+  box-shadow: 3px 3px 0px 0px #b8f23f;
+}
+
+.nb-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px var(--nb-shadow-color);
+}
+
+.dark .nb-btn:hover {
+  box-shadow: 5px 5px 0px 0px #b8f23f;
+}
+
+.nb-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px var(--nb-shadow-color);
+}
+
+.nb-grid-paper {
+  background-color: var(--nb-surface);
+  background-image:
+    linear-gradient(to right, var(--nb-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nb-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.nb-grid-purple {
+  background-color: var(--nb-purple);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
