@@ -1,356 +1,335 @@
-<!-- Docs Header & Domain Filters -->
-<section class="nb-grid-paper border-b-[3px] border-black p-6 sm:p-8 dark:border-zinc-200">
-  <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-    <div>
-      <span
-        class="nb-shadow-sm inline-block border-2 border-black bg-[#B8F23F] px-3 py-1 font-mono text-xs font-extrabold text-black uppercase"
-      >
-        SECTION-BY-SECTION HANDBOOK • {{ docs.length }} PAGES
-      </span>
-      <h1
-        class="font-display mt-3 text-3xl font-extrabold tracking-tight text-black uppercase sm:text-4xl dark:text-white"
-      >
-        AI INFRASTRUCTURE DOCS
-      </h1>
-      <p class="mt-2 max-w-2xl font-mono text-sm text-zinc-700 dark:text-zinc-300">
-        Read every daily engineering doc section by section, paginate across many doc pages, or filter by any of the 10 AI Infrastructure topics.
-      </p>
+<div class="mx-auto max-w-[1140px] px-5 pt-10 pb-6 sm:px-8">
+  <!-- Docs Header & Domain Filters -->
+  <section class="mb-8">
+    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+      <div>
+        <span
+          class="da-pill inline-block bg-[#F4DA6C] px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-[#122D54] uppercase"
+        >
+          SECTION-BY-SECTION HANDBOOK • {{ docs.length }} PAGES
+        </span>
+        <h1 class="font-display mt-3 text-4xl font-extrabold tracking-tight text-[#122D54] sm:text-5xl dark:text-[#F5F1DF]">
+          AI Infrastructure <span class="text-[#E8543E]">Docs</span>
+        </h1>
+        <p class="font-editorial mt-2 max-w-2xl text-base text-[#122D54]/80 dark:text-[#F5F1DF]/80">
+          Read every daily engineering doc section by section, paginate across pages, or filter by any of the 10 AI Infrastructure topics.
+        </p>
+      </div>
+
+      <div class="w-full lg:w-80">
+        <label for="docs-search" class="sr-only">Search docs</label>
+        <input
+          id="docs-search"
+          type="search"
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+          placeholder="Search OS, Linux, AWS, K8s, vLLM..."
+          class="da-pill w-full bg-white px-4 py-2.5 font-mono text-xs font-semibold text-[#122D54] placeholder:text-[#122D54]/50 focus:outline-none dark:bg-[#132036] dark:text-[#F5F1DF] dark:placeholder:text-[#F5F1DF]/50"
+        />
+      </div>
     </div>
 
-    <div class="w-full lg:w-80">
-      <label for="docs-search" class="sr-only">Search docs</label>
-      <input
-        id="docs-search"
-        type="search"
-        [value]="searchQuery()"
-        (input)="onSearch($event)"
-        placeholder="Search OS, Linux, AWS, K8s, vLLM..."
-        class="nb-shadow-sm w-full border-[3px] border-black bg-white px-4 py-2.5 font-mono text-xs font-bold text-black placeholder:text-zinc-500 focus:outline-none dark:border-zinc-200 dark:bg-[#1B202C] dark:text-white"
-      />
-    </div>
-  </div>
-
-  <!-- 10-Domain Filter Pills -->
-  <div class="mt-6 flex flex-wrap gap-2">
-    <button
-      type="button"
-      (click)="setCategory('all')"
-      class="nb-btn cursor-pointer px-3 py-1.5 font-mono text-xs font-extrabold uppercase"
-      [class.bg-black]="selectedCategory() === 'all'"
-      [class.text-[#B8F23F]]="selectedCategory() === 'all'"
-      [class.bg-white]="selectedCategory() !== 'all'"
-      [class.text-black]="selectedCategory() !== 'all'"
-      [class.dark:bg-[#1B202C]]="selectedCategory() !== 'all'"
-      [class.dark:text-white]="selectedCategory() !== 'all'"
-    >
-      All Docs ({{ docs.length }})
-    </button>
-    @for (domain of domains; track domain.id) {
+    <!-- 10-Domain Filter Pills -->
+    <div class="mt-6 flex flex-wrap gap-2">
       <button
         type="button"
-        (click)="setCategory(domain.id)"
-        class="nb-btn cursor-pointer px-2.5 py-1.5 font-mono text-xs font-extrabold uppercase"
-        [class.bg-[#7C5CFF]]="selectedCategory() === domain.id"
-        [class.text-white]="selectedCategory() === domain.id"
-        [class.bg-white]="selectedCategory() !== domain.id"
-        [class.text-black]="selectedCategory() !== domain.id"
-        [class.dark:bg-[#1B202C]]="selectedCategory() !== domain.id"
-        [class.dark:text-white]="selectedCategory() !== domain.id"
+        (click)="setCategory('all')"
+        class="da-pill cursor-pointer px-3.5 py-1.5 font-mono text-xs font-bold"
+        [class.bg-[#122D54]]="selectedCategory() === 'all'"
+        [class.text-[#F4DA6C]]="selectedCategory() === 'all'"
+        [class.bg-white]="selectedCategory() !== 'all'"
+        [class.text-[#122D54]]="selectedCategory() !== 'all'"
+        [class.dark:bg-[#132036]]="selectedCategory() !== 'all'"
+        [class.dark:text-[#F5F1DF]]="selectedCategory() !== 'all'"
       >
-        {{ domain.name }}
+        All Docs ({{ docs.length }})
       </button>
-    }
-  </div>
-</section>
-
-<!-- Master-Detail Section-by-Section Docs Reader -->
-<section class="grid grid-cols-1 lg:grid-cols-12">
-  <!-- Left Paginated Doc List -->
-  <div
-    class="flex flex-col justify-between border-b-[3px] border-black bg-[#F5F5F2] lg:col-span-4 lg:border-r-[3px] lg:border-b-0 dark:border-zinc-200 dark:bg-[#161A24]"
-  >
-    <div class="divide-y-2 divide-black/15 dark:divide-zinc-700">
-      @if (pagedDocs().length === 0) {
-        <div class="p-8 text-center font-mono text-xs text-zinc-600 dark:text-zinc-400">
-          No docs match this filter. Clear search or add a new doc page inside
-          <code class="font-bold">src/app/data/docs/</code>.
-        </div>
-      }
-
-      @for (doc of pagedDocs(); track doc.id) {
-        @let isSelected = activeDoc()?.id === doc.id;
+      @for (domain of domains; track domain.id) {
         <button
           type="button"
-          (click)="selectDoc(doc.id)"
-          class="block w-full cursor-pointer p-5 text-left transition-colors"
-          [class.bg-[#B8F23F]]="isSelected"
-          [class.text-black]="isSelected"
-          [class.hover:bg-white]="!isSelected"
-          [class.dark:hover:bg-[#1E2330]]="!isSelected"
+          (click)="setCategory(domain.id)"
+          class="da-pill cursor-pointer px-3 py-1.5 font-mono text-xs font-bold"
+          [class.bg-[#E8543E]]="selectedCategory() === domain.id"
+          [class.text-white]="selectedCategory() === domain.id"
+          [class.bg-white]="selectedCategory() !== domain.id"
+          [class.text-[#122D54]]="selectedCategory() !== domain.id"
+          [class.dark:bg-[#132036]]="selectedCategory() !== domain.id"
+          [class.dark:text-[#F5F1DF]]="selectedCategory() !== domain.id"
         >
-          <div class="flex items-center justify-between gap-2">
-            <span
-              class="border border-black bg-white px-2 py-0.5 font-mono text-[10px] font-extrabold text-black uppercase"
-            >
-              DAY {{ doc.day }} • {{ doc.categoryLabel }}
-            </span>
-            <span
-              class="font-mono text-[11px] font-bold"
-              [class.text-black]="isSelected"
-              [class.text-zinc-500]="!isSelected"
-              [class.dark:text-zinc-400]="!isSelected"
-            >
-              {{ doc.sections.length }} sections
-            </span>
+          {{ domain.name }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Master-Detail Section-by-Section Docs Reader -->
+  <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Left Paginated Doc List -->
+    <div class="da-card flex flex-col justify-between overflow-hidden bg-white lg:col-span-4 dark:bg-[#132036]">
+      <div class="divide-y divide-[#122D54]/10 dark:divide-[#F5F1DF]/10">
+        @if (pagedDocs().length === 0) {
+          <div class="p-8 text-center font-mono text-xs opacity-70">
+            No docs match this filter. Clear search or add a new doc page inside
+            <code class="font-bold">src/app/data/docs/</code>.
           </div>
-          <h2
-            class="font-display mt-2.5 text-base font-extrabold leading-snug uppercase"
-            [class.text-black]="isSelected"
-            [class.dark:text-white]="!isSelected"
-          >
-            {{ doc.title }}
-          </h2>
-          <p
-            class="mt-1.5 font-mono text-xs leading-relaxed"
-            [class.text-black/85]="isSelected"
-            [class.text-zinc-600]="!isSelected"
-            [class.dark:text-zinc-300]="!isSelected"
-          >
-            {{ doc.summary }}
-          </p>
-        </button>
-      }
-    </div>
+        }
 
-    <!-- List Pagination Bar (Page 1, 2, ... + Go to Next Page) -->
-    <div class="border-t-[3px] border-black bg-white p-4 dark:border-zinc-200 dark:bg-[#13161F]">
-      <div class="mb-2.5 flex items-center justify-between font-mono text-[11px] font-extrabold text-zinc-700 uppercase dark:text-zinc-300">
-        <span>PAGE {{ safeCurrentPage() }} OF {{ totalPages() }}</span>
-        <span>{{ filteredDocs().length }} DOCS TOTAL</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          (click)="prevPage()"
-          [disabled]="safeCurrentPage() <= 1"
-          class="nb-btn cursor-pointer bg-white px-2.5 py-1 font-mono text-[11px] font-extrabold text-black uppercase disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#1B202C] dark:text-white"
-        >
-          ← Prev Page
-        </button>
-
-        <div class="flex flex-wrap gap-1">
-          @for (num of pageNumbers(); track num) {
-            <button
-              type="button"
-              (click)="goToPage(num)"
-              class="cursor-pointer border-2 border-black px-2 py-0.5 font-mono text-[11px] font-black dark:border-zinc-200"
-              [class.bg-[#B8F23F]]="safeCurrentPage() === num"
-              [class.text-black]="safeCurrentPage() === num"
-              [class.bg-white]="safeCurrentPage() !== num"
-              [class.dark:bg-[#1B202C]]="safeCurrentPage() !== num"
-              [class.dark:text-white]="safeCurrentPage() !== num"
-            >
-              {{ num }}
-            </button>
-          }
-        </div>
-
-        <button
-          type="button"
-          (click)="nextPage()"
-          [disabled]="safeCurrentPage() >= totalPages()"
-          class="nb-btn cursor-pointer bg-[#FF78B4] px-2.5 py-1 font-mono text-[11px] font-extrabold text-black uppercase disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Next Page →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Right Section-by-Section Reader -->
-  <div class="bg-white p-6 sm:p-8 lg:col-span-8 dark:bg-[#13161F]">
-    @if (activeDoc(); as doc) {
-      <!-- Doc Meta + Reading Mode Switcher -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span
-            class="border-2 border-black bg-[#FF78B4] px-2.5 py-0.5 font-mono text-xs font-extrabold text-black uppercase"
-          >
-            {{ doc.date }}
-          </span>
-          <span
-            class="border-2 border-black bg-[#7C5CFF] px-2.5 py-0.5 font-mono text-xs font-extrabold text-white uppercase"
-          >
-            {{ doc.categoryLabel }} • {{ doc.level }}
-          </span>
-          <span class="font-mono text-xs font-bold text-zinc-600 dark:text-zinc-400">
-            {{ doc.readTime }}
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2">
+        @for (doc of pagedDocs(); track doc.id) {
+          @let isSelected = activeDoc()?.id === doc.id;
           <button
             type="button"
-            (click)="setReadingMode('all')"
-            class="nb-btn cursor-pointer px-2.5 py-1 font-mono text-[11px] font-extrabold uppercase"
-            [class.bg-[#B8F23F]]="readingMode() === 'all'"
-            [class.text-black]="readingMode() === 'all'"
-            [class.bg-white]="readingMode() !== 'all'"
-            [class.text-black]="readingMode() !== 'all'"
-            [class.dark:bg-[#1B202C]]="readingMode() !== 'all'"
-            [class.dark:text-white]="readingMode() !== 'all'"
+            (click)="selectDoc(doc.id)"
+            class="block w-full cursor-pointer p-5 text-left transition-colors"
+            [class.bg-[#F4DA6C]]="isSelected"
+            [class.text-[#122D54]]="isSelected"
+            [class.hover:bg-[#F5F1DF]]="!isSelected"
+            [class.dark:hover:bg-[#0B1320]]="!isSelected"
           >
-            All Sections
-          </button>
-          <button
-            type="button"
-            (click)="setReadingMode('step')"
-            class="nb-btn cursor-pointer px-2.5 py-1 font-mono text-[11px] font-extrabold uppercase"
-            [class.bg-[#B8F23F]]="readingMode() === 'step'"
-            [class.text-black]="readingMode() === 'step'"
-            [class.bg-white]="readingMode() !== 'step'"
-            [class.text-black]="readingMode() !== 'step'"
-            [class.dark:bg-[#1B202C]]="readingMode() !== 'step'"
-            [class.dark:text-white]="readingMode() !== 'step'"
-          >
-            Step-by-Step
-          </button>
-        </div>
-      </div>
-
-      <h2
-        class="font-display mt-4 text-2xl leading-tight font-extrabold text-black uppercase sm:text-3xl dark:text-white"
-      >
-        {{ doc.title }}
-      </h2>
-      <p class="mt-2 font-mono text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-        {{ doc.summary }}
-      </p>
-
-      <!-- Section-by-Section Table of Contents Bar -->
-      <div
-        class="nb-shadow-sm mt-5 border-[3px] border-black bg-[#FAF7EE] p-4 text-black dark:border-zinc-200 dark:bg-[#1B202C] dark:text-white"
-      >
-        <p class="mb-2.5 font-mono text-[11px] font-black tracking-wider uppercase">
-          SECTIONS IN THIS DOC ({{ doc.sections.length }})
-        </p>
-        <div class="flex flex-wrap gap-2">
-          @for (sec of doc.sections; track sec.id; let sIdx = $index) {
-            <button
-              type="button"
-              (click)="jumpToSection(sIdx, sec.id)"
-              class="cursor-pointer border-2 border-black px-2.5 py-1 text-left font-mono text-[11px] font-bold transition-colors dark:border-zinc-200"
-              [class.bg-[#B8F23F]]="readingMode() === 'step' && activeSectionIndex() === sIdx"
-              [class.text-black]="readingMode() === 'step' && activeSectionIndex() === sIdx"
-              [class.bg-white]="!(readingMode() === 'step' && activeSectionIndex() === sIdx)"
-              [class.dark:bg-[#13161F]]="!(readingMode() === 'step' && activeSectionIndex() === sIdx)"
-            >
-              {{ sec.heading }}
-            </button>
-          }
-        </div>
-      </div>
-
-      <!-- Section Cards -->
-      <div class="mt-6 space-y-6">
-        @for (item of visibleSections(); track item.section.id) {
-          <article
-            [id]="item.section.id"
-            class="nb-shadow border-[3px] border-black bg-white p-5 dark:border-zinc-200 dark:bg-[#1B202C]"
-          >
-            <div class="flex items-center justify-between gap-2 border-b-2 border-black/15 pb-2.5 dark:border-zinc-700">
-              <h3 class="font-display text-lg font-extrabold text-black uppercase dark:text-white">
-                {{ item.section.heading }}
-              </h3>
-              <span class="border border-black bg-[#B8F23F] px-2 py-0.5 font-mono text-[10px] font-black text-black">
-                SEC {{ item.index + 1 }}/{{ doc.sections.length }}
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="rounded-full border border-[#122D54] bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#122D54] uppercase"
+              >
+                DAY {{ doc.day }} • {{ doc.categoryLabel }}
+              </span>
+              <span class="font-mono text-[11px] font-semibold opacity-75">
+                {{ doc.sections.length }} sections
               </span>
             </div>
-
-            <p class="mt-3 font-mono text-xs leading-relaxed text-zinc-800 sm:text-sm dark:text-zinc-200">
-              {{ item.section.body }}
+            <h2 class="font-display mt-2.5 text-sm leading-snug font-extrabold">
+              {{ doc.title }}
+            </h2>
+            <p class="mt-1.5 text-xs leading-relaxed opacity-80">
+              {{ doc.summary }}
             </p>
-
-            @if (item.section.bullets?.length) {
-              <ul class="mt-4 space-y-2 border-l-4 border-[#7C5CFF] pl-4">
-                @for (bullet of item.section.bullets; track bullet) {
-                  <li class="font-mono text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-                    {{ bullet }}
-                  </li>
-                }
-              </ul>
-            }
-
-            @if (item.section.codeSnippet) {
-              <div class="mt-4 border-[3px] border-black bg-[#121622] text-white dark:border-zinc-200">
-                <div class="flex items-center justify-between border-b-2 border-white/15 px-4 py-2">
-                  <span class="font-mono text-xs font-bold text-[#B8F23F]">
-                    {{ item.section.codeTitle || 'snippet.sh' }}
-                  </span>
-                  <button
-                    type="button"
-                    (click)="copyCode(item.section.id, item.section.codeSnippet!)"
-                    class="cursor-pointer border border-white/30 bg-[#7C5CFF] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white uppercase hover:bg-[#8d70ff]"
-                  >
-                    {{ copiedKey() === item.section.id ? 'COPIED!' : 'COPY' }}
-                  </button>
-                </div>
-                <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-100"><code>{{ item.section.codeSnippet }}</code></pre>
-              </div>
-            }
-          </article>
+          </button>
         }
       </div>
 
-      <!-- Step-by-step Section Controls -->
-      @if (readingMode() === 'step') {
-        <div class="mt-5 flex items-center justify-between gap-3">
+      <!-- List Pagination Bar -->
+      <div class="border-t border-[#122D54]/15 bg-[#F5F1DF]/60 p-4 dark:border-[#F5F1DF]/15 dark:bg-[#0B1320]/60">
+        <div class="mb-2.5 flex items-center justify-between font-mono text-[11px] font-bold opacity-80">
+          <span>PAGE {{ safeCurrentPage() }} OF {{ totalPages() }}</span>
+          <span>{{ filteredDocs().length }} DOCS</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
-            (click)="prevSection()"
-            [disabled]="activeSectionIndex() === 0"
-            class="nb-btn cursor-pointer bg-white px-4 py-2 font-mono text-xs font-extrabold text-black uppercase disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#1B202C] dark:text-white"
+            (click)="prevPage()"
+            [disabled]="safeCurrentPage() <= 1"
+            class="da-pill cursor-pointer bg-white px-3 py-1 font-mono text-[11px] font-bold text-[#122D54] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#132036] dark:text-[#F5F1DF]"
           >
-            ← Prev Section
+            ← Prev Page
           </button>
-          <span class="font-mono text-xs font-bold text-zinc-600 dark:text-zinc-400">
-            Section {{ activeSectionIndex() + 1 }} of {{ doc.sections.length }}
+
+          <div class="flex flex-wrap gap-1">
+            @for (num of pageNumbers(); track num) {
+              <button
+                type="button"
+                (click)="goToPage(num)"
+                class="cursor-pointer rounded-full border border-[#122D54] px-2.5 py-0.5 font-mono text-[11px] font-bold dark:border-[#F5F1DF]/40"
+                [class.bg-[#122D54]]="safeCurrentPage() === num"
+                [class.text-[#F4DA6C]]="safeCurrentPage() === num"
+                [class.bg-white]="safeCurrentPage() !== num"
+                [class.text-[#122D54]]="safeCurrentPage() !== num"
+                [class.dark:bg-[#132036]]="safeCurrentPage() !== num"
+                [class.dark:text-[#F5F1DF]]="safeCurrentPage() !== num"
+              >
+                {{ num }}
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            (click)="nextPage()"
+            [disabled]="safeCurrentPage() >= totalPages()"
+            class="da-pill cursor-pointer bg-[#E8543E] px-3 py-1 font-mono text-[11px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Next Page →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Section-by-Section Reader -->
+    <div class="da-card bg-white p-6 sm:p-8 lg:col-span-8 dark:bg-[#132036]">
+      @if (activeDoc(); as doc) {
+        <!-- Doc Meta + Reading Mode Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="rounded-full bg-[#F4C5CA] px-3 py-0.5 font-mono text-[11px] font-bold text-[#122D54] uppercase"
+            >
+              {{ doc.date }}
+            </span>
+            <span
+              class="rounded-full bg-[#122D54] px-3 py-0.5 font-mono text-[11px] font-bold text-[#F4DA6C] uppercase"
+            >
+              {{ doc.categoryLabel }} • {{ doc.level }}
+            </span>
+            <span class="font-mono text-xs font-semibold opacity-70">
+              {{ doc.readTime }}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              (click)="setReadingMode('all')"
+              class="da-pill cursor-pointer px-3 py-1 font-mono text-[11px] font-bold"
+              [class.bg-[#F4DA6C]]="readingMode() === 'all'"
+              [class.text-[#122D54]]="readingMode() === 'all'"
+              [class.bg-white]="readingMode() !== 'all'"
+              [class.dark:bg-[#0B1320]]="readingMode() !== 'all'"
+            >
+              All Sections
+            </button>
+            <button
+              type="button"
+              (click)="setReadingMode('step')"
+              class="da-pill cursor-pointer px-3 py-1 font-mono text-[11px] font-bold"
+              [class.bg-[#F4DA6C]]="readingMode() === 'step'"
+              [class.text-[#122D54]]="readingMode() === 'step'"
+              [class.bg-white]="readingMode() !== 'step'"
+              [class.dark:bg-[#0B1320]]="readingMode() !== 'step'"
+            >
+              Step-by-Step
+            </button>
+          </div>
+        </div>
+
+        <h2 class="font-display mt-4 text-2xl leading-tight font-extrabold sm:text-3xl">
+          {{ doc.title }}
+        </h2>
+        <p class="font-editorial mt-2 text-base leading-relaxed opacity-85">
+          {{ doc.summary }}
+        </p>
+
+        <!-- Section-by-Section Table of Contents Bar -->
+        <div
+          class="mt-5 rounded-xl border-[1.5px] border-[#122D54]/25 bg-[#F5F1DF] p-4 text-[#122D54] dark:border-[#F5F1DF]/25 dark:bg-[#0B1320] dark:text-[#F5F1DF]"
+        >
+          <p class="mb-2.5 font-mono text-[11px] font-bold tracking-wider uppercase opacity-75">
+            SECTIONS IN THIS DOC ({{ doc.sections.length }})
+          </p>
+          <div class="flex flex-wrap gap-2">
+            @for (sec of doc.sections; track sec.id; let sIdx = $index) {
+              <button
+                type="button"
+                (click)="jumpToSection(sIdx, sec.id)"
+                class="cursor-pointer rounded-full border border-[#122D54]/40 px-3 py-1 text-left font-mono text-[11px] font-semibold transition-colors dark:border-[#F5F1DF]/30"
+                [class.bg-[#F4DA6C]]="readingMode() === 'step' && activeSectionIndex() === sIdx"
+                [class.text-[#122D54]]="readingMode() === 'step' && activeSectionIndex() === sIdx"
+                [class.bg-white]="!(readingMode() === 'step' && activeSectionIndex() === sIdx)"
+                [class.dark:bg-[#132036]]="!(readingMode() === 'step' && activeSectionIndex() === sIdx)"
+              >
+                {{ sec.heading }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Section Cards -->
+        <div class="mt-6 space-y-5">
+          @for (item of visibleSections(); track item.section.id) {
+            <article
+              [id]="item.section.id"
+              class="rounded-2xl border-[1.5px] border-[#122D54]/25 bg-[#F5F1DF]/55 p-5 dark:border-[#F5F1DF]/20 dark:bg-[#0B1320]/70"
+            >
+              <div class="flex items-center justify-between gap-2 border-b border-[#122D54]/10 pb-2.5 dark:border-[#F5F1DF]/10">
+                <h3 class="font-display text-lg font-extrabold">
+                  {{ item.section.heading }}
+                </h3>
+                <span class="rounded-full bg-[#C0D8CF] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#122D54]">
+                  SEC {{ item.index + 1 }}/{{ doc.sections.length }}
+                </span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed opacity-90">
+                {{ item.section.body }}
+              </p>
+
+              @if (item.section.bullets?.length) {
+                <ul class="mt-4 space-y-1.5 border-l-2 border-[#E8543E] pl-4">
+                  @for (bullet of item.section.bullets; track bullet) {
+                    <li class="text-xs leading-relaxed opacity-85">
+                      {{ bullet }}
+                    </li>
+                  }
+                </ul>
+              }
+
+              @if (item.section.codeSnippet) {
+                <div class="mt-4 overflow-hidden rounded-xl border-[1.5px] border-[#122D54] bg-[#0B1320] text-[#F5F1DF]">
+                  <div class="flex items-center justify-between border-b border-white/10 px-4 py-2">
+                    <span class="font-mono text-xs font-bold text-[#F4DA6C]">
+                      {{ item.section.codeTitle || 'snippet.sh' }}
+                    </span>
+                    <button
+                      type="button"
+                      (click)="copyCode(item.section.id, item.section.codeSnippet!)"
+                      class="cursor-pointer rounded-full bg-[#E8543E] px-3 py-0.5 font-mono text-[10px] font-bold text-white uppercase hover:bg-[#d94832]"
+                    >
+                      {{ copiedKey() === item.section.id ? 'COPIED' : 'COPY' }}
+                    </button>
+                  </div>
+                  <pre class="overflow-x-auto p-4 font-mono text-xs leading-relaxed"><code>{{ item.section.codeSnippet }}</code></pre>
+                </div>
+              }
+            </article>
+          }
+        </div>
+
+        <!-- Step-by-step Section Controls -->
+        @if (readingMode() === 'step') {
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              (click)="prevSection()"
+              [disabled]="activeSectionIndex() === 0"
+              class="da-pill cursor-pointer bg-white px-4 py-2 font-mono text-xs font-bold text-[#122D54] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#0B1320] dark:text-[#F5F1DF]"
+            >
+              ← Prev Section
+            </button>
+            <span class="font-mono text-xs font-semibold opacity-70">
+              Section {{ activeSectionIndex() + 1 }} of {{ doc.sections.length }}
+            </span>
+            <button
+              type="button"
+              (click)="nextSection()"
+              [disabled]="activeSectionIndex() >= doc.sections.length - 1"
+              class="da-pill cursor-pointer bg-[#F4DA6C] px-4 py-2 font-mono text-xs font-bold text-[#122D54] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next Section →
+            </button>
+          </div>
+        }
+
+        <!-- Go to Previous / Next Document Page Footer -->
+        <div
+          class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#122D54]/15 pt-5 dark:border-[#F5F1DF]/15"
+        >
+          <button
+            type="button"
+            (click)="prevDoc()"
+            [disabled]="activeDocIndex() === 0"
+            class="da-pill cursor-pointer bg-white px-4 py-2 font-mono text-xs font-bold text-[#122D54] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#0B1320] dark:text-[#F5F1DF]"
+          >
+            ← Previous Page
+          </button>
+          <span class="font-mono text-xs font-semibold opacity-70">
+            Doc {{ activeDocIndex() + 1 }} of {{ filteredDocs().length }}
           </span>
           <button
             type="button"
-            (click)="nextSection()"
-            [disabled]="activeSectionIndex() >= doc.sections.length - 1"
-            class="nb-btn cursor-pointer bg-[#B8F23F] px-4 py-2 font-mono text-xs font-extrabold text-black uppercase disabled:cursor-not-allowed disabled:opacity-40"
+            (click)="nextDoc()"
+            [disabled]="activeDocIndex() >= filteredDocs().length - 1"
+            class="da-pill cursor-pointer bg-[#122D54] px-4 py-2 font-mono text-xs font-bold text-[#F5F1DF] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#F4DA6C] dark:text-[#122D54]"
           >
-            Next Section →
+            Go to Next Page →
           </button>
         </div>
       }
-
-      <!-- Go to Previous / Next Document Page Footer -->
-      <div
-        class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t-[3px] border-black pt-5 dark:border-zinc-200"
-      >
-        <button
-          type="button"
-          (click)="prevDoc()"
-          [disabled]="activeDocIndex() === 0"
-          class="nb-btn cursor-pointer bg-white px-4 py-2.5 font-mono text-xs font-extrabold text-black uppercase disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#1B202C] dark:text-white"
-        >
-          ← Previous Page
-        </button>
-        <span class="font-mono text-xs font-bold text-zinc-600 dark:text-zinc-400">
-          Doc {{ activeDocIndex() + 1 }} of {{ filteredDocs().length }}
-        </span>
-        <button
-          type="button"
-          (click)="nextDoc()"
-          [disabled]="activeDocIndex() >= filteredDocs().length - 1"
-          class="nb-btn cursor-pointer bg-[#B8F23F] px-4 py-2.5 font-mono text-xs font-extrabold text-black uppercase disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Go to Next Page →
-        </button>
-      </div>
-    }
-  </div>
-</section>
+    </div>
+  </section>
+</div>

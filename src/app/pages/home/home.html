@@ -1,558 +1,210 @@
-<!-- SECTION 1: HERO BENTO SPLIT -->
-<section class="grid grid-cols-1 border-b-[3px] border-black lg:grid-cols-12 dark:border-zinc-200">
-  <!-- Left Hero Content (Grid Paper) -->
-  <div
-    class="nb-grid-paper flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:border-r-[3px] lg:border-black dark:lg:border-zinc-200"
-  >
-    <div>
+<!-- SECTION 1: HERO (1-to-1 layout with uploaded design) -->
+<section class="mx-auto max-w-[1140px] px-5 pt-8 pb-12 sm:px-8 sm:pt-12 sm:pb-16">
+  <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+    <!-- Left Hero Copy -->
+    <div class="lg:col-span-7">
       <div
-        class="nb-shadow-sm mb-5 inline-flex items-center gap-2 border-2 border-black bg-[#7C5CFF] px-3 py-1 font-mono text-xs font-bold tracking-wider text-white uppercase dark:border-zinc-200"
+        class="da-pill mb-7 inline-flex -rotate-2 items-center gap-2 bg-[#F4DA6C] px-3.5 py-1 font-mono text-[10px] font-bold tracking-wider text-[#122D54] uppercase"
       >
-        <span>DEPLOYALIEN • DAILY AI INFRA NOTES</span>
+        <span class="h-1.5 w-1.5 rounded-full bg-[#122D54]" aria-hidden="true"></span>
+        <span>AI INFRASTRUCTURE / DAILY LABS</span>
       </div>
 
-      <h1
-        class="font-display text-3xl leading-[1.02] font-extrabold tracking-tight text-black uppercase sm:text-5xl dark:text-white"
-      >
-        AI INFRASTRUCTURE<br />
-        ENGINEERING
+      <h1 class="font-display text-5xl leading-[0.94] font-black tracking-tight uppercase sm:text-7xl">
+        <span class="block text-[#122D54] dark:text-[#F5F1DF]">BIG INFRA.</span>
+        <span class="block text-[#E8543E]">BOLD</span>
+        <span class="block text-[#122D54] dark:text-[#F5F1DF]">BUILDS.</span>
       </h1>
 
       <p
-        class="mt-4 max-w-xl font-mono text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
+        class="font-editorial mt-5 max-w-md text-lg leading-snug text-[#122D54]/85 sm:text-xl dark:text-[#F5F1DF]/85"
       >
-        Daily deep-dives, cluster blueprints, and hands-on GPU labs for shipping models to
-        production without melting your servers.
+        Turning complicated GPU clusters, Kubernetes, and LLM serving into clear daily docs and practical video labs.
       </p>
 
-      <div class="mt-6 flex flex-wrap gap-3">
+      <div class="mt-7 flex flex-wrap items-center gap-3">
         <a
           routerLink="/learning-path"
-          class="nb-btn inline-flex items-center gap-2 bg-[#B8F23F] px-5 py-2.5 text-xs font-extrabold tracking-wider text-black uppercase"
+          class="da-pill inline-flex items-center gap-2 bg-[#122D54] px-5 py-2.5 text-xs font-bold text-[#F5F1DF] dark:bg-[#F4DA6C] dark:text-[#122D54]"
         >
-          <span>Explore Learning Path</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a
-          routerLink="/docs"
-          class="nb-btn inline-flex items-center gap-2 bg-white px-5 py-2.5 text-xs font-extrabold tracking-wider text-black uppercase dark:bg-[#1B202C] dark:text-white"
-        >
-          <span>Browse Daily Docs</span>
+          <span>See learning path</span>
           <span aria-hidden="true">↓</span>
         </a>
-      </div>
-    </div>
-
-    <!-- Repo & Quick Channels -->
-    <div class="mt-8 border-t-2 border-black/15 pt-4 dark:border-zinc-700">
-      <p class="mb-2.5 font-mono text-[11px] font-bold tracking-widest text-zinc-600 uppercase dark:text-zinc-400">
-        GITHUB &amp; DAILY DROPS
-      </p>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <a
-          [href]="config.githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="GitHub Repository"
-          class="nb-btn flex h-9 w-9 items-center justify-center bg-white text-black dark:bg-[#1B202C] dark:text-white"
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-            />
-          </svg>
-        </a>
-        <a
-          [href]="config.forkUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Fork on GitHub"
-          class="nb-btn flex h-9 w-9 items-center justify-center bg-[#B8F23F] text-black"
-        >
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            aria-hidden="true"
-          >
-            <circle cx="6" cy="6" r="2.5" />
-            <circle cx="18" cy="6" r="2.5" />
-            <circle cx="12" cy="18" r="2.5" />
-            <path d="M6 8.5v2.5c0 1.5 2 2 6 2s6-.5 6-2V8.5M12 13v2.5" />
-          </svg>
-        </a>
-        <a
-          routerLink="/labs"
-          title="GPU Labs"
-          class="nb-btn flex h-9 w-9 items-center justify-center bg-white text-black dark:bg-[#1B202C] dark:text-white"
-        >
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.3"
-            aria-hidden="true"
-          >
-            <path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />
-          </svg>
-        </a>
         <a
           routerLink="/docs"
-          title="Daily Docs"
-          class="nb-btn flex h-9 w-9 items-center justify-center bg-[#FF78B4] text-black"
+          class="da-pill inline-flex items-center gap-2 bg-transparent px-5 py-2.5 text-xs font-bold text-[#122D54] dark:text-[#F5F1DF]"
         >
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            aria-hidden="true"
-          >
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <path d="M14 2v6h6M8 13h8M8 17h5" />
-          </svg>
+          <span>Read daily docs</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
-  </div>
 
-  <!-- Right Hero Visual (Hot Pink Panel + Offset Frame + Overlapping Purple Code Card) -->
-  <div
-    class="relative flex min-h-[360px] items-center justify-center border-t-[3px] border-black bg-[#FF78B4] p-6 sm:p-10 lg:col-span-6 lg:border-t-0 dark:border-zinc-200"
-  >
-    <div class="relative w-full max-w-[440px] pb-20 sm:pb-24">
-      <!-- Lime offset backdrop frame -->
-      <div
-        aria-hidden="true"
-        class="absolute -top-3 right-0 left-6 h-[230px] border-[3px] border-black bg-[#B8F23F]"
-      ></div>
+    <!-- Right Coral Starburst + Sun Center Illustration -->
+    <div class="relative flex items-center justify-center lg:col-span-5">
+      <div class="relative w-64 sm:w-72">
+        <!-- Playful squiggle arrow -->
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 60 36"
+          class="absolute -top-4 right-2 h-8 w-12 text-[#122D54] dark:text-[#F4DA6C]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 26c6-10 14-12 18-3 3 7 11 5 18-7l6-8" />
+          <path d="M39 7l7 1-1 7" />
+        </svg>
 
-      <!-- Main Topology / Cluster Graphic Card -->
-      <div
-        class="relative z-10 mr-4 border-[3px] border-black bg-[#121622] p-5 text-white nb-shadow"
-      >
-        <div class="mb-3 flex items-center justify-between border-b border-white/15 pb-2">
-          <span class="font-mono text-[11px] font-bold tracking-wider text-[#B8F23F] uppercase">
-            DEPLOYALIEN CLUSTER // 8x H100
-          </span>
-          <span class="border border-[#FF78B4] bg-[#FF78B4]/20 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FF78B4]">
-            NVLINK 900GB/s
-          </span>
-        </div>
-
-        <!-- Clean Neo-Brutalist Cluster SVG -->
-        <svg viewBox="0 0 360 150" class="w-full" role="img" aria-label="AI Cluster Architecture Diagram">
-          <!-- Backplane lines -->
-          <line x1="55" y1="45" x2="305" y2="45" stroke="#B8F23F" stroke-width="2.5" />
-          <line x1="55" y1="105" x2="305" y2="105" stroke="#7C5CFF" stroke-width="2.5" />
-          <line x1="180" y1="45" x2="180" y2="105" stroke="#FF78B4" stroke-width="2.5" stroke-dasharray="4 4" />
-
-          <!-- GPU Nodes -->
-          <rect x="20" y="20" width="70" height="46" fill="#1E2538" stroke="#B8F23F" stroke-width="2.5" />
-          <text x="55" y="41" text-anchor="middle" fill="#B8F23F" font-family="monospace" font-size="10" font-weight="bold">GPU 0..3</text>
-          <text x="55" y="55" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="8">HBM3e 80G</text>
-
-          <rect x="145" y="20" width="70" height="46" fill="#1E2538" stroke="#B8F23F" stroke-width="2.5" />
-          <text x="180" y="41" text-anchor="middle" fill="#B8F23F" font-family="monospace" font-size="10" font-weight="bold">NVSWITCH</text>
-          <text x="180" y="55" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="8">All-Reduce</text>
-
-          <rect x="270" y="20" width="70" height="46" fill="#1E2538" stroke="#B8F23F" stroke-width="2.5" />
-          <text x="305" y="41" text-anchor="middle" fill="#B8F23F" font-family="monospace" font-size="10" font-weight="bold">GPU 4..7</text>
-          <text x="305" y="55" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="8">FP8 Tensor</text>
-
-          <!-- Control & Serving Plane -->
-          <rect x="20" y="86" width="95" height="42" fill="#251F47" stroke="#7C5CFF" stroke-width="2.5" />
-          <text x="67" y="105" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9" font-weight="bold">K8S + KUEUE</text>
-          <text x="67" y="118" text-anchor="middle" fill="#C4B5FD" font-family="monospace" font-size="8">Gang Sched</text>
-
-          <rect x="133" y="86" width="94" height="42" fill="#251F47" stroke="#FF78B4" stroke-width="2.5" />
-          <text x="180" y="105" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9" font-weight="bold">VLLM SERVE</text>
-          <text x="180" y="118" text-anchor="middle" fill="#FBCFE8" font-family="monospace" font-size="8">PagedAttn</text>
-
-          <rect x="245" y="86" width="95" height="42" fill="#251F47" stroke="#7C5CFF" stroke-width="2.5" />
-          <text x="292" y="105" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="9" font-weight="bold">PROMETHEUS</text>
-          <text x="292" y="118" text-anchor="middle" fill="#C4B5FD" font-family="monospace" font-size="8">DCGM + SLOs</text>
+        <!-- Coral 8-point Starburst + Yellow Sun Circle -->
+        <svg
+          viewBox="0 0 240 240"
+          class="h-full w-full"
+          role="img"
+          aria-label="DeployAlien Sunburst Emblem"
+        >
+          <polygon
+            points="120,8 144,62 199,41 178,96 232,120 178,144 199,199 144,178 120,232 96,178 41,199 62,144 8,120 62,96 41,41 96,62"
+            fill="#E8543E"
+          />
+          <circle cx="120" cy="120" r="44" fill="#F4DA6C" />
         </svg>
       </div>
-
-      <!-- Overlapping Purple Code Window -->
-      <div
-        class="nb-shadow absolute right-0 bottom-0 z-20 w-[92%] border-[3px] border-black bg-[#7C5CFF] p-4 font-mono text-xs text-white sm:w-[85%] dark:border-zinc-200"
-      >
-        <div class="leading-relaxed">
-          <p class="font-bold text-[#B8F23F]">&gt; const deployAlien = &#123;</p>
-          <p class="pl-3">pilot: <span class="text-[#FFE4F1]">'AI Infra Engineer'</span>,</p>
-          <p class="pl-3">gpus: <span class="text-[#FFE4F1]">'8x H100 (NVLink)'</span>,</p>
-          <p class="pl-3">stack: <span class="text-[#FFE4F1]">'K8s + CUDA + vLLM'</span>,</p>
-          <p class="pl-3">fuel: <span class="text-[#B8F23F]">'Daily Engineering Drops'</span></p>
-          <p class="font-bold text-[#B8F23F]">&#125;</p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- SECTION 2: CORE STACK STRIP -->
-<section class="grid grid-cols-1 border-b-[3px] border-black lg:grid-cols-12 dark:border-zinc-200">
-  <div
-    class="flex items-center justify-between border-b-[3px] border-black bg-[#7C5CFF] px-6 py-5 text-white lg:col-span-2 lg:flex-col lg:items-start lg:justify-center lg:border-r-[3px] lg:border-b-0 dark:border-zinc-200"
-  >
-    <h2 class="font-display text-lg font-extrabold tracking-tight uppercase">CORE STACK</h2>
-    <span class="font-mono text-xl font-bold" aria-hidden="true">→</span>
-  </div>
-
-  <div class="grid grid-cols-2 bg-white sm:grid-cols-3 lg:col-span-10 lg:grid-cols-6 dark:bg-[#13161F]">
-    @for (pillar of pillars; track pillar.id) {
-      <a
-        [routerLink]="['/docs']"
-        [queryParams]="{ topic: pillar.id }"
-        class="group flex flex-col items-center justify-center gap-2 border-r border-b border-black/15 px-3 py-5 text-center transition-colors hover:bg-[#B8F23F] sm:border-b-0 dark:border-zinc-800 dark:hover:bg-[#B8F23F] dark:hover:text-black"
-      >
-        <div
-          class="flex h-9 w-9 items-center justify-center border-2 border-black bg-[#F5F5F2] text-black transition-transform group-hover:-translate-y-0.5 dark:border-zinc-200 dark:bg-[#1B202C] dark:text-white dark:group-hover:bg-white dark:group-hover:text-black"
-        >
-          @switch (pillar.id) {
-            @case ('gpu') {
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="6" y="6" width="12" height="12" />
-                <path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3M20 9h3m-3 6h3" />
-              </svg>
-            }
-            @case ('devops') {
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 20 7 20 17 12 22 4 17 4 7" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            }
-            @case ('systems') {
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="7" />
-                <rect x="3" y="13" width="18" height="7" />
-                <circle cx="7" cy="7.5" r="1" fill="currentColor" />
-                <circle cx="7" cy="16.5" r="1" fill="currentColor" />
-              </svg>
-            }
-            @case ('llm') {
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
-              </svg>
-            }
-            @case ('monitoring') {
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 12h4l3-7 4 14 3-7h4" />
-              </svg>
-            }
-            @case ('networking') {
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 7h16M4 12h16M4 17h16" />
-                <circle cx="8" cy="7" r="1.5" fill="currentColor" />
-                <circle cx="16" cy="12" r="1.5" fill="currentColor" />
-                <circle cx="10" cy="17" r="1.5" fill="currentColor" />
-              </svg>
-            }
-          }
-        </div>
-        <span class="font-mono text-xs font-bold text-black dark:text-zinc-100 dark:group-hover:text-black">
-          {{ pillar.name }}
-        </span>
-      </a>
-    }
-  </div>
-</section>
-
-<!-- SECTION 3: FEATURED LABS CAROUSEL + DAILY TRACKS SIDEBAR -->
-<section class="grid grid-cols-1 border-b-[3px] border-black lg:grid-cols-12 dark:border-zinc-200">
-  <!-- Left 8 cols: Featured Labs Carousel -->
-  <div
-    class="bg-white p-6 sm:p-8 lg:col-span-8 lg:border-r-[3px] lg:border-black dark:bg-[#13161F] dark:lg:border-zinc-200"
-  >
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h2 class="font-display text-2xl font-extrabold tracking-tight text-black uppercase dark:text-white">
-          FEATURED GPU LABS
-        </h2>
-        <a
-          routerLink="/labs"
-          class="nb-btn mt-2 inline-flex items-center gap-2 bg-white px-3.5 py-1.5 font-mono text-[11px] font-extrabold text-black uppercase dark:bg-[#1B202C] dark:text-white"
-        >
-          <span>VIEW ALL LABS</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <!-- Pink Square Carousel Controls -->
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          (click)="prevLab()"
-          aria-label="Previous featured lab"
-          class="nb-btn flex h-9 w-9 cursor-pointer items-center justify-center bg-[#FF78B4] font-mono text-sm font-black text-black"
-        >
-          &lt;
-        </button>
-        <button
-          type="button"
-          (click)="nextLab()"
-          aria-label="Next featured lab"
-          class="nb-btn flex h-9 w-9 cursor-pointer items-center justify-center bg-[#FF78B4] font-mono text-sm font-black text-black"
-        >
-          &gt;
-        </button>
-      </div>
-    </div>
-
-    <!-- Active Lab Showcase Card -->
-    <div class="nb-shadow border-[3px] border-black bg-white p-4 sm:p-5 dark:border-zinc-200 dark:bg-[#1B202C]">
-      <!-- Pink Framed Visual Banner -->
-      <div
-        class="relative mb-5 border-[3px] border-black bg-[#FF78B4] p-3 sm:p-4 dark:border-zinc-200"
-      >
-        <div
-          class="flex flex-col justify-between gap-4 border-[3px] border-black bg-[#FAF7EE] p-5 text-black sm:flex-row sm:items-center dark:bg-[#111520] dark:text-white"
-        >
-          <div>
-            <span
-              class="inline-block border-2 border-black bg-[#B8F23F] px-2 py-0.5 font-mono text-[11px] font-extrabold text-black uppercase"
-            >
-              DAY {{ activeLab().day }} • {{ activeLab().accentLabel }}
-            </span>
-            <div class="font-display mt-3 text-2xl font-black tracking-tight sm:text-3xl">
-              {{ activeLab().metricBadge }}
-            </div>
-            <p class="mt-1 font-mono text-xs text-zinc-600 dark:text-zinc-300">
-              {{ activeLab().hardware }} • {{ activeLab().videoDuration }}
-            </p>
-          </div>
-
-          <!-- Bold Neo-Brutalist Visual Emblem -->
-          <div
-            class="flex items-center justify-center border-[3px] border-black bg-[#7C5CFF] px-5 py-4 text-white nb-shadow-sm"
-          >
-            <svg class="h-14 w-24" viewBox="0 0 120 70" fill="none" aria-hidden="true">
-              <rect x="6" y="10" width="32" height="50" fill="#B8F23F" stroke="#000" stroke-width="3" />
-              <rect x="44" y="10" width="32" height="50" fill="#FF78B4" stroke="#000" stroke-width="3" />
-              <rect x="82" y="10" width="32" height="50" fill="#FFFFFF" stroke="#000" stroke-width="3" />
-              <circle cx="22" cy="28" r="5" fill="#000" />
-              <circle cx="60" cy="28" r="5" fill="#000" />
-              <circle cx="98" cy="28" r="5" fill="#000" />
-              <path d="M16 46h12M54 46h12M92 46h12" stroke="#000" stroke-width="3" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="font-display text-xl font-extrabold tracking-tight text-black uppercase dark:text-white">
-        {{ activeLab().title }}
-      </h3>
-      <p class="mt-1.5 font-mono text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-        {{ activeLab().summary }}
-      </p>
-
-      <div class="mt-4 flex flex-wrap gap-2">
-        @for (tag of activeLab().tags; track tag) {
-          <span
-            class="border-2 border-black bg-[#F5F5F2] px-2.5 py-0.5 font-mono text-[11px] font-bold text-black dark:border-zinc-200 dark:bg-[#13161F] dark:text-zinc-200"
-          >
-            {{ tag }}
-          </span>
-        }
-      </div>
-
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <a
-          [routerLink]="['/labs']"
-          [queryParams]="{ lab: activeLab().id }"
-          class="nb-btn inline-flex items-center gap-2 bg-white px-4 py-2 font-mono text-xs font-extrabold text-black uppercase dark:bg-[#13161F] dark:text-white"
-        >
-          <span>WATCH LAB &amp; DOCS</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <span class="font-mono text-xs font-bold text-zinc-600 dark:text-zinc-400">
-          Difficulty: {{ activeLab().difficulty }}
-        </span>
-      </div>
-    </div>
-
-    <!-- Pagination Dots -->
-    <div class="mt-5 flex items-center justify-center gap-2">
-      @for (lab of labs; track lab.id; let idx = $index) {
-        <button
-          type="button"
-          (click)="selectLab(idx)"
-          [attr.aria-label]="'Show lab ' + (idx + 1)"
-          class="h-3 w-3 cursor-pointer rounded-full border-2 border-black transition-colors dark:border-zinc-200"
-          [class.bg-black]="activeLabIndex() === idx"
-          [class.dark:bg-[#B8F23F]]="activeLabIndex() === idx"
-          [class.bg-white]="activeLabIndex() !== idx"
-          [class.dark:bg-[#1B202C]]="activeLabIndex() !== idx"
-        ></button>
-      }
-    </div>
-  </div>
-
-  <!-- Right 4 cols: Lime Daily Tracks Sidebar -->
-  <div
-    class="flex flex-col justify-between border-t-[3px] border-black bg-[#B8F23F] p-6 sm:p-7 lg:col-span-4 lg:border-t-0 dark:border-zinc-200"
-  >
-    <div>
-      <h2 class="font-display mb-5 text-2xl font-extrabold tracking-tight text-black uppercase">
-        DAILY TRACKS
-      </h2>
-
-      <div class="space-y-4">
-        @for (track of tracks; track track.id) {
-          <a
-            routerLink="/learning-path"
-            class="nb-shadow block border-[3px] border-black bg-white p-4 text-black transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 dark:bg-[#13161F] dark:text-white"
-          >
-            <div class="flex items-center justify-between">
-              <span class="bg-[#7C5CFF] px-2 py-0.5 font-mono text-[10px] font-bold text-white uppercase">
-                {{ track.badge }}
-              </span>
-              <span class="font-mono text-[11px] font-extrabold text-zinc-600 dark:text-[#B8F23F]">
-                {{ track.modulesCount }}
-              </span>
-            </div>
-            <div class="font-display mt-2 text-lg font-extrabold">{{ track.title }}</div>
-            <p class="mt-1 font-mono text-[11px] text-zinc-600 dark:text-zinc-300">
-              {{ track.focus }}
-            </p>
-          </a>
-        }
-      </div>
-    </div>
-
-    <a
-      routerLink="/learning-path"
-      class="nb-btn mt-6 flex w-full items-center justify-between bg-white px-4 py-3 font-mono text-xs font-extrabold text-black uppercase dark:bg-[#13161F] dark:text-white"
+<!-- SECTION 2: TILTED NAVY MARQUEE RIBBON -->
+<div class="relative overflow-hidden py-4">
+  <div class="-mx-4 -rotate-1 bg-[#122D54] py-3 text-[#F5F1DF] dark:bg-[#132036]">
+    <div
+      class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-6 px-4 font-mono text-[11px] font-extrabold tracking-[0.22em] uppercase"
     >
-      <span>VIEW ALL 10 DOMAINS</span>
-      <span aria-hidden="true">→</span>
+      <span>BUILD</span>
+      <span class="text-[#E8543E]" aria-hidden="true">*</span>
+      <span>EXPERIMENT</span>
+      <span class="text-[#E8543E]" aria-hidden="true">*</span>
+      <span>SHIP</span>
+      <span class="text-[#E8543E]" aria-hidden="true">*</span>
+      <span>LEARN</span>
+      <span class="text-[#E8543E]" aria-hidden="true">*</span>
+      <span>REPEAT</span>
+      <span class="text-[#E8543E]" aria-hidden="true">*</span>
+      <span class="hidden sm:inline">BUILD</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: PROOF OF WORK / FEATURED LABS + YELLOW DOMAINS CARD -->
+<section class="mx-auto max-w-[1140px] px-5 pt-10 pb-2 sm:px-8">
+  <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <h2 class="font-display text-3xl font-black tracking-tight text-[#122D54] sm:text-4xl dark:text-[#F5F1DF]">
+      Proof of work <span class="text-[#E8543E]" aria-hidden="true">↘</span>
+    </h2>
+    <p class="max-w-xs text-[11px] leading-relaxed text-[#122D54]/70 sm:text-right dark:text-[#F5F1DF]/70">
+      Great architectures deserve more than slides. Here's the practical lab part.
+    </p>
+  </div>
+
+  <!-- 2 Rounded Colored Showcase Cards (Sage Mint + Blush Pink) -->
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    <!-- Left Card: Sage Mint -->
+    <a
+      [routerLink]="['/labs']"
+      [queryParams]="{ lab: labs[0].id }"
+      class="da-card group flex min-h-[290px] flex-col justify-between overflow-hidden bg-[#C0D8CF] px-6 pt-6 text-[#122D54] transition-transform hover:-translate-y-1 dark:bg-[#1A312E] dark:text-[#F5F1DF]"
+    >
+      <div>
+        <span class="font-mono text-[10px] font-bold tracking-widest uppercase opacity-70">
+          01 / {{ labs[0].domainLabel }} + SERVING
+        </span>
+        <h3 class="font-display mt-2 text-2xl font-black tracking-tight">
+          vLLM KV-Cache Bench
+        </h3>
+        <p class="mt-1 text-xs opacity-75">
+          PagedAttention &amp; throughput lab.
+        </p>
+      </div>
+
+      <!-- Angled Browser Mockup Peeking Up -->
+      <div
+        class="mx-auto mt-8 w-[88%] translate-y-2 -rotate-2 rounded-t-xl border border-b-0 border-[#122D54]/30 bg-white p-4 text-[#122D54] shadow-md transition-transform group-hover:translate-y-1 dark:bg-[#0B1320] dark:text-[#F5F1DF]"
+      >
+        <div class="mb-3 flex items-center justify-between border-b border-current/10 pb-2">
+          <div class="flex gap-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#E8543E]"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F4DA6C]"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[#122D54] dark:bg-[#C0D8CF]"></span>
+          </div>
+          <span class="font-mono text-[9px] font-bold opacity-60">{{ labs[0].metricBadge }}</span>
+        </div>
+        <div class="grid grid-cols-5 items-end gap-2 pt-2">
+          <div class="h-5 rounded-t-sm bg-[#C0D8CF]"></div>
+          <div class="h-9 rounded-t-sm bg-[#122D54]/30 dark:bg-[#F4DA6C]/40"></div>
+          <div class="h-7 rounded-t-sm bg-[#C0D8CF]"></div>
+          <div class="h-12 rounded-t-sm bg-[#122D54] dark:bg-[#F4DA6C]"></div>
+          <div class="h-10 rounded-t-sm bg-[#E8543E]"></div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Right Card: Blush Pink -->
+    <a
+      [routerLink]="['/labs']"
+      [queryParams]="{ lab: labs[1].id }"
+      class="da-card group flex min-h-[290px] flex-col justify-between overflow-hidden bg-[#F4C5CA] px-6 pt-6 text-[#122D54] transition-transform hover:-translate-y-1 dark:bg-[#361E26] dark:text-[#F5F1DF]"
+    >
+      <div>
+        <span class="font-mono text-[10px] font-bold tracking-widest uppercase opacity-70">
+          02 / GPUS ON KUBERNETES
+        </span>
+        <h3 class="font-display mt-2 text-2xl font-black tracking-tight">
+          K8s GPU + Grafana
+        </h3>
+        <p class="mt-1 text-xs opacity-75">
+          DCGM telemetry &amp; cluster alerts.
+        </p>
+      </div>
+
+      <!-- Angled Dark Mobile/Metric Mockup Peeking Up -->
+      <div class="mt-8 pl-2">
+        <div
+          class="w-36 translate-y-2 rotate-3 rounded-t-2xl border border-b-0 border-[#122D54] bg-[#122D54] p-3.5 text-[#F5F1DF] shadow-md transition-transform group-hover:translate-y-1"
+        >
+          <div class="font-mono text-[8px] font-bold tracking-widest text-[#F4DA6C] uppercase">
+            DCGM FLEET
+          </div>
+          <div class="mt-2 font-mono text-[10px] opacity-75">Cluster Active</div>
+          <div class="font-display mt-0.5 text-xl font-black">99.4%</div>
+        </div>
+      </div>
     </a>
   </div>
-</section>
 
-<!-- SECTION 4: LEARNING PATH TIMELINE + DEPLOYALIEN CTA -->
-<section class="grid grid-cols-1 lg:grid-cols-12">
-  <!-- Left Hot Pink Vertical Sidebar -->
+  <!-- Wide Sun-Yellow Card ("Not just pretty slides. Real infra.") -->
   <div
-    class="flex items-center justify-between border-b-[3px] border-black bg-[#FF78B4] px-6 py-5 text-black lg:col-span-2 lg:flex-col lg:items-start lg:justify-center lg:border-r-[3px] lg:border-b-0 dark:border-zinc-200"
+    class="da-card mt-5 flex flex-col justify-between gap-7 bg-[#F4DA6C] p-7 text-[#122D54] sm:p-10 lg:flex-row lg:items-center"
   >
-    <h2 class="font-display text-lg font-extrabold tracking-tight uppercase">
-      LEARNING<br class="hidden lg:inline" />
-      PATH
-    </h2>
-    <span class="font-mono text-xl font-bold" aria-hidden="true">→</span>
-  </div>
-
-  <!-- Center Current Learning Path (THE GROUND + 10 Domains) -->
-  <div
-    class="bg-white p-6 sm:p-8 lg:col-span-6 lg:border-r-[3px] lg:border-black dark:bg-[#13161F] dark:lg:border-zinc-200"
-  >
-    <!-- THE GROUND 7 Stages -->
-    <div class="mb-5 border-2 border-black bg-[#FAF7EE] p-3.5 text-black dark:border-zinc-200 dark:bg-[#1B202C] dark:text-white">
-      <div class="mb-2 flex items-center justify-between">
-        <span class="bg-black px-2 py-0.5 font-mono text-[10px] font-black text-[#B8F23F] uppercase">
-          THE GROUND (1–7)
-        </span>
-        <a routerLink="/learning-path" class="font-mono text-[11px] font-extrabold underline">
-          Interactive View →
-        </a>
-      </div>
-      <div class="flex flex-wrap gap-1.5">
-        @for (stage of groundStages; track stage.step) {
-          <a
-            [routerLink]="stage.targetRoute"
-            [queryParams]="stage.targetTopic ? { topic: stage.targetTopic } : {}"
-            class="border-2 border-black bg-white px-2 py-1 font-mono text-[11px] font-bold text-black hover:bg-[#B8F23F] dark:border-zinc-200 dark:bg-[#13161F] dark:text-white dark:hover:text-black"
-          >
-            {{ stage.step }}. {{ stage.title }}
-          </a>
-        }
-      </div>
+    <div class="lg:max-w-xs">
+      <h2 class="font-display text-3xl leading-[1.03] font-black tracking-tight sm:text-4xl">
+        Not just<br />
+        pretty slides.<br />
+        Real infra.
+      </h2>
     </div>
 
-    <!-- 10 Main Domains -->
-    <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+    <div class="flex flex-1 flex-wrap gap-2.5 lg:justify-start">
       @for (domain of domains; track domain.id) {
         <a
           routerLink="/docs"
           [queryParams]="{ topic: domain.id }"
-          class="flex items-center justify-between border-2 border-black bg-[#F5F5F2] px-3 py-2 text-black transition-colors hover:bg-[#B8F23F] dark:border-zinc-200 dark:bg-[#1B202C] dark:text-white dark:hover:text-black"
+          class="da-tag bg-white px-3.5 py-1.5 text-xs font-bold text-[#122D54] hover:bg-[#F5F1DF]"
         >
-          <span class="font-mono text-xs font-extrabold uppercase">
-            {{ domain.order < 10 ? '0' + domain.order : domain.order }}. {{ domain.name }}
-          </span>
-          <span class="font-mono text-xs font-bold" aria-hidden="true">→</span>
+          {{ domain.name }}
         </a>
       }
     </div>
-
-    <div class="mt-6 flex flex-wrap gap-3">
-      <a
-        routerLink="/learning-path"
-        class="nb-btn inline-flex items-center gap-2 bg-white px-4 py-2 font-mono text-xs font-extrabold text-black uppercase dark:bg-[#1B202C] dark:text-white"
-      >
-        <span>OPEN LEARNING PATH</span>
-        <span aria-hidden="true">→</span>
-      </a>
-      <a
-        routerLink="/docs"
-        class="nb-btn inline-flex items-center gap-2 bg-[#B8F23F] px-4 py-2 font-mono text-xs font-extrabold text-black uppercase"
-      >
-        <span>LATEST {{ latestDocs.length }} DROPS</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- Right Purple Grid CTA Block with Starburst -->
-  <div
-    class="nb-grid-purple relative flex flex-col justify-between overflow-hidden border-t-[3px] border-black p-6 text-white sm:p-8 lg:col-span-4 lg:border-t-0 dark:border-zinc-200"
-  >
-    <div class="relative z-10">
-      <p class="mb-2 font-mono text-[11px] font-bold tracking-widest text-[#B8F23F] uppercase">
-        DEPLOYALIEN HQ
-      </p>
-      <h2 class="font-display text-2xl leading-tight font-extrabold uppercase sm:text-3xl">
-        SHIP MODELS FAST. BUILD RELIABLE GPU INFRA.
-      </h2>
-
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a
-          routerLink="/docs"
-          class="nb-btn inline-flex items-center gap-2 bg-white px-4 py-2.5 font-mono text-xs font-extrabold text-black uppercase"
-        >
-          <span>READ DOCS</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a
-          [href]="config.forkUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="nb-btn inline-flex items-center gap-2 bg-[#B8F23F] px-4 py-2.5 font-mono text-xs font-extrabold text-black uppercase"
-        >
-          <span>FORK REPO</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Iconic Pink Starburst Accent -->
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 100 100"
-      class="pointer-events-none absolute -right-5 -bottom-5 h-28 w-28"
-    >
-      <polygon
-        points="50,2 62,24 88,14 78,38 98,52 76,64 86,88 60,78 48,98 38,76 12,86 22,62 2,48 24,36 14,12 40,22"
-        fill="#FF78B4"
-        stroke="#000000"
-        stroke-width="4"
-      />
-    </svg>
   </div>
 </section>

@@ -1,146 +1,146 @@
-<!-- Learning Path Header Banner -->
-<section class="nb-grid-paper border-b-[3px] border-black p-6 sm:p-8 dark:border-zinc-200">
-  <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+<div class="mx-auto max-w-[1140px] px-5 pt-10 pb-6 sm:px-8">
+  <!-- Header Banner -->
+  <section class="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
     <div>
       <span
-        class="nb-shadow-sm inline-block border-2 border-black bg-[#7C5CFF] px-3 py-1 font-mono text-xs font-extrabold text-white uppercase dark:border-zinc-200"
+        class="da-pill inline-block bg-[#F4DA6C] px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-[#122D54] uppercase"
       >
         10 MAIN DOMAINS • 7 GROUND STAGES
       </span>
-      <h1
-        class="font-display mt-4 text-3xl font-extrabold tracking-tight text-black uppercase sm:text-4xl dark:text-white"
-      >
-        AI INFRASTRUCTURE LEARNING PATH
+      <h1 class="font-display mt-4 text-4xl font-extrabold tracking-tight text-[#122D54] sm:text-5xl dark:text-[#F5F1DF]">
+        AI Infrastructure <span class="text-[#E8543E]">Learning Path</span>
       </h1>
-      <p class="mt-2 max-w-2xl font-mono text-sm text-zinc-700 dark:text-zinc-300">
+      <p class="font-editorial mt-2 max-w-2xl text-base text-[#122D54]/80 dark:text-[#F5F1DF]/80">
         Explore all 10 core AI Infrastructure Engineering domains from Computer Science and Systems to LLM Serving and Monitoring.
       </p>
     </div>
 
-    <div
-      class="nb-shadow flex flex-wrap gap-2 border-[3px] border-black bg-[#B8F23F] p-4 text-black dark:border-zinc-200"
-    >
+    <div class="flex flex-wrap gap-3">
       <a
         routerLink="/docs"
-        class="nb-btn bg-white px-3.5 py-2 font-mono text-xs font-extrabold text-black uppercase"
+        class="da-pill bg-[#122D54] px-4 py-2.5 text-xs font-bold text-[#F5F1DF] dark:bg-[#F4DA6C] dark:text-[#122D54]"
       >
         Browse Docs →
       </a>
       <a
         routerLink="/labs"
-        class="nb-btn bg-[#7C5CFF] px-3.5 py-2 font-mono text-xs font-extrabold text-white uppercase"
+        class="da-pill bg-[#E8543E] px-4 py-2.5 text-xs font-bold text-white"
       >
         Watch Labs →
       </a>
     </div>
-  </div>
+  </section>
 
   <!-- THE GROUND (7-Stage Interactive Path) -->
-  <div class="nb-shadow mt-6 border-[3px] border-black bg-[#FF78B4] p-5 text-black dark:border-zinc-200">
+  <section class="da-card mb-8 bg-[#F4C5CA] p-6 text-[#122D54] dark:bg-[#361E26] dark:text-[#F5F1DF]">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="border-2 border-black bg-black px-2.5 py-1 font-mono text-xs font-black text-[#B8F23F] uppercase">
+      <span class="rounded-full bg-[#122D54] px-3 py-1 font-mono text-[10px] font-bold tracking-wider text-[#F4DA6C] uppercase">
         THE GROUND
       </span>
-      <span class="font-mono text-[11px] font-extrabold uppercase">
+      <span class="font-mono text-[11px] font-bold uppercase opacity-80">
         Stage {{ activeGroundStage().step }} of 7 selected
       </span>
     </div>
 
-    <!-- 7 Numbered Interactive Stages -->
     <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
       @for (stage of groundStages; track stage.step) {
         @let isActive = activeGroundStep() === stage.step;
         <button
           type="button"
           (click)="selectGroundStage(stage.step)"
-          class="nb-btn flex cursor-pointer flex-col justify-between p-3 text-left"
-          [class.bg-[#B8F23F]]="isActive"
+          class="da-card flex cursor-pointer flex-col justify-between p-3 text-left transition-transform hover:-translate-y-0.5"
+          [class.bg-[#F4DA6C]]="isActive"
+          [class.text-[#122D54]]="isActive"
           [class.bg-white]="!isActive"
-          [class.text-black]="true"
+          [class.dark:bg-[#132036]]="!isActive"
+          [class.dark:text-[#F5F1DF]]="!isActive"
         >
           <span
-            class="w-fit border border-black px-1.5 py-0.5 font-mono text-[10px] font-black"
-            [class.bg-white]="isActive"
-            [class.text-black]="isActive"
-            [class.bg-[#7C5CFF]]="!isActive"
+            class="w-fit rounded-full px-2 py-0.5 font-mono text-[10px] font-bold"
+            [class.bg-[#122D54]]="isActive"
+            [class.text-[#F4DA6C]]="isActive"
+            [class.bg-[#E8543E]]="!isActive"
             [class.text-white]="!isActive"
           >
             {{ stage.step }}
           </span>
 
-          <div class="font-display mt-2 text-xs leading-tight font-extrabold uppercase">
+          <div class="font-display mt-2 text-xs leading-tight font-extrabold">
             {{ stage.title }}
           </div>
         </button>
       }
     </div>
 
-    <!-- Active Ground Stage Detail -->
     <div
-      class="mt-4 flex flex-col justify-between gap-4 border-[3px] border-black bg-white p-4 text-black sm:flex-row sm:items-center dark:bg-[#13161F] dark:text-white"
+      class="mt-4 flex flex-col justify-between gap-4 rounded-xl border-[1.5px] border-[#122D54] bg-white p-4 text-[#122D54] sm:flex-row sm:items-center dark:border-[#F5F1DF]/30 dark:bg-[#0B1320] dark:text-[#F5F1DF]"
     >
       <div>
-        <div class="font-mono text-xs font-extrabold uppercase text-[#7C5CFF] dark:text-[#B8F23F]">
+        <div class="font-mono text-xs font-bold uppercase text-[#E8543E]">
           STAGE {{ activeGroundStage().step }}: {{ activeGroundStage().title }}
         </div>
-        <p class="mt-1 font-mono text-xs text-zinc-700 dark:text-zinc-300">
+        <p class="mt-1 text-xs opacity-80">
           {{ activeGroundStage().summary }}
         </p>
       </div>
 
-      <div class="flex shrink-0 flex-wrap gap-2">
-        <a
-          [routerLink]="activeGroundStage().targetRoute"
-          [queryParams]="activeGroundStage().targetTopic ? { topic: activeGroundStage().targetTopic } : {}"
-          class="nb-btn bg-[#7C5CFF] px-3 py-2 font-mono text-[11px] font-extrabold text-white uppercase"
-        >
-          Open {{ activeGroundStage().targetRoute === '/labs' ? 'Lab' : 'Docs' }} →
-        </a>
-      </div>
+      <a
+        [routerLink]="activeGroundStage().targetRoute"
+        [queryParams]="activeGroundStage().targetTopic ? { topic: activeGroundStage().targetTopic } : {}"
+        class="da-pill shrink-0 bg-[#122D54] px-4 py-2 text-xs font-bold text-[#F5F1DF] dark:bg-[#F4DA6C] dark:text-[#122D54]"
+      >
+        Open {{ activeGroundStage().targetRoute === '/labs' ? 'Lab' : 'Docs' }} →
+      </a>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 10 MAIN TOPICS -->
-<section class="grid grid-cols-1 gap-5 bg-white p-6 sm:p-8 md:grid-cols-2 dark:bg-[#13161F]">
-  @for (domain of domains; track domain.id) {
-    <div
-      [id]="'domain-' + domain.id"
-      class="nb-shadow flex flex-col justify-between border-[3px] border-black bg-[#F5F5F2] p-6 dark:border-zinc-200 dark:bg-[#1B202C]"
-    >
-      <div>
-        <span
-          class="inline-block border-2 border-black bg-[#B8F23F] px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-black uppercase"
-        >
-          {{ domain.order < 10 ? '0' + domain.order : domain.order }} • {{ domain.phase }}
-        </span>
-
-        <h2 class="font-display mt-3 text-2xl font-extrabold text-black uppercase dark:text-white">
-          {{ domain.name }}
-        </h2>
-
-        <p class="mt-2 font-mono text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-          {{ domain.summary }}
-        </p>
-      </div>
-
-      <div class="mt-5 flex flex-wrap gap-2">
-        <a
-          routerLink="/docs"
-          [queryParams]="{ topic: domain.id }"
-          class="nb-btn bg-white px-3 py-1.5 font-mono text-[11px] font-extrabold text-black uppercase dark:bg-[#13161F] dark:text-white"
-        >
-          Read {{ domain.name }} Docs →
-        </a>
-        @if (domain.id === 'gpu') {
-          <a
-            routerLink="/labs"
-            class="nb-btn bg-[#7C5CFF] px-3 py-1.5 font-mono text-[11px] font-extrabold text-white uppercase"
+  <!-- 10 MAIN TOPICS -->
+  <section class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    @for (domain of domains; track domain.id; let i = $index) {
+      <div
+        [id]="'domain-' + domain.id"
+        class="da-card flex flex-col justify-between p-6 text-[#122D54] dark:text-[#F5F1DF]"
+        [class.bg-[#C0D8CF]]="i % 3 === 0"
+        [class.dark:bg-[#1A312E]]="i % 3 === 0"
+        [class.bg-white]="i % 3 === 1"
+        [class.dark:bg-[#132036]]="i % 3 === 1"
+        [class.bg-[#F4DA6C]]="i % 3 === 2"
+        [class.dark:bg-[#2B2514]]="i % 3 === 2"
+      >
+        <div>
+          <span
+            class="inline-block rounded-full border border-[#122D54] bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#122D54] uppercase"
           >
-            Labs →
+            {{ domain.order < 10 ? '0' + domain.order : domain.order }} • {{ domain.phase }}
+          </span>
+
+          <h2 class="font-display mt-3 text-2xl font-extrabold tracking-tight">
+            {{ domain.name }}
+          </h2>
+
+          <p class="mt-2 text-xs leading-relaxed opacity-85">
+            {{ domain.summary }}
+          </p>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <a
+            routerLink="/docs"
+            [queryParams]="{ topic: domain.id }"
+            class="da-pill bg-white px-3.5 py-1.5 font-mono text-[11px] font-bold text-[#122D54] dark:bg-[#0B1320] dark:text-[#F5F1DF]"
+          >
+            Read {{ domain.name }} Docs →
           </a>
-        }
+          @if (domain.id === 'gpu') {
+            <a
+              routerLink="/labs"
+              class="da-pill bg-[#E8543E] px-3.5 py-1.5 font-mono text-[11px] font-bold text-white"
+            >
+              Labs →
+            </a>
+          }
+        </div>
       </div>
-    </div>
-  }
-</section>
+    }
+  </section>
+</div>

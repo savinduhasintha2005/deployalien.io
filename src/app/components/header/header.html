@@ -1,47 +1,43 @@
-<header
-  class="sticky top-0 z-50 border-b-[3px] border-black bg-white dark:border-zinc-200 dark:bg-[#13161F]"
->
-  <div class="flex min-h-[60px] items-stretch justify-between">
-    <!-- Left Lime Brand Block (mirrors uploaded design) -->
+<header class="bg-[#F5F1DF] dark:bg-[#0B1320]">
+  <div class="mx-auto flex max-w-[1140px] items-center justify-between gap-4 px-5 py-5 sm:px-8">
+    <!-- Left Brand Wordmark + Coral Asterisk -->
     <a
       routerLink="/"
       (click)="closeMobileMenu()"
-      class="flex shrink-0 items-center gap-2 border-r-[3px] border-black bg-[#B8F23F] px-4 py-3 text-sm font-extrabold tracking-tight text-black uppercase transition-colors hover:bg-[#c8f75e] sm:px-5 dark:border-zinc-200"
+      class="inline-flex items-center gap-1 text-lg font-extrabold tracking-tight text-[#122D54] dark:text-[#F5F1DF]"
     >
-      <span class="font-mono text-base font-black">&lt;/&gt;</span>
-      <span>{{ config.brandName }}</span>
+      <span class="font-display lowercase">{{ config.brandName }}</span>
+      <svg class="h-3.5 w-3.5 text-[#E8543E]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12 1l2.2 6.8 6.5-3-3 6.5L24 12l-6.3 2.7 3 6.5-6.5-3L12 24l-2.2-5.8-6.5 3 3-6.5L0 12l6.3-2.7-3-6.5 6.5 3z"
+        />
+      </svg>
     </a>
 
-    <!-- Center Navigation Links -->
-    <nav
-      aria-label="Primary Navigation"
-      class="hidden flex-1 items-center justify-center gap-2 px-4 lg:flex xl:gap-4"
-    >
-      @for (item of navItems; track item.path) {
-        <a
-          [routerLink]="item.path"
-          routerLinkActive="!bg-black !text-[#B8F23F] dark:!bg-[#B8F23F] dark:!text-black"
-          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-          class="border-2 border-transparent px-3 py-1.5 text-xs font-bold tracking-wider text-black uppercase transition-all hover:border-black hover:bg-[#F5F5F2] dark:text-zinc-100 dark:hover:border-zinc-200 dark:hover:bg-[#1E2330]"
-        >
-          {{ item.label }}
-        </a>
-      }
-    </nav>
+    <!-- Right Nav Links + Action Pills -->
+    <div class="flex items-center gap-3 sm:gap-5">
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-5 lg:flex">
+        @for (item of navItems; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="text-[#E8543E]"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            class="text-xs font-semibold text-[#122D54]/80 transition-colors hover:text-[#122D54] dark:text-[#F5F1DF]/80 dark:hover:text-[#F5F1DF]"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
 
-    <!-- Right Action Buttons: GitHub, Fork, Light/Dark Mode -->
-    <div
-      class="flex items-center gap-2 border-l-[3px] border-black bg-[#7C5CFF] px-3 py-2 sm:px-4 dark:border-zinc-200"
-    >
-      <!-- GitHub Button -->
+      <!-- GitHub Link -->
       <a
         [href]="config.githubUrl"
         target="_blank"
         rel="noopener noreferrer"
         title="View Repository on GitHub"
-        class="nb-btn inline-flex items-center gap-1.5 bg-white px-2.5 py-1.5 text-xs font-extrabold tracking-wide text-black uppercase dark:bg-[#13161F] dark:text-white"
+        class="inline-flex items-center gap-1 text-xs font-semibold text-[#122D54]/80 transition-colors hover:text-[#122D54] dark:text-[#F5F1DF]/80 dark:hover:text-[#F5F1DF]"
       >
-        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path
             d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
           />
@@ -49,46 +45,20 @@
         <span class="hidden sm:inline">GitHub</span>
       </a>
 
-      <!-- Fork Button -->
-      <a
-        [href]="config.forkUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Fork Repository on GitHub"
-        class="nb-btn inline-flex items-center gap-1.5 bg-[#B8F23F] px-2.5 py-1.5 text-xs font-extrabold tracking-wide text-black uppercase"
-      >
-        <svg
-          class="h-4 w-4 shrink-0"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.4"
-          stroke-linecap="square"
-          stroke-linejoin="miter"
-          aria-hidden="true"
-        >
-          <circle cx="6" cy="6" r="2.5" />
-          <circle cx="18" cy="6" r="2.5" />
-          <circle cx="12" cy="18" r="2.5" />
-          <path d="M6 8.5v2.5c0 1.5 2 2 6 2s6-.5 6-2V8.5M12 13v2.5" />
-        </svg>
-        <span>Fork</span>
-      </a>
-
-      <!-- Light Mode / Dark Mode Button -->
+      <!-- Light / Dark Mode Toggle -->
       <button
         type="button"
         (click)="theme.toggle()"
         [attr.aria-label]="theme.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-        class="nb-btn inline-flex cursor-pointer items-center gap-1.5 bg-[#FF78B4] px-2.5 py-1.5 text-xs font-extrabold tracking-wide text-black uppercase"
+        class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#122D54]/25 px-2.5 py-1 text-[11px] font-semibold text-[#122D54] transition-colors hover:border-[#122D54] dark:border-[#F5F1DF]/25 dark:text-[#F5F1DF]"
       >
         @if (theme.isDark()) {
           <svg
-            class="h-4 w-4 shrink-0"
+            class="h-3.5 w-3.5 shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2.4"
+            stroke-width="2"
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="4" />
@@ -99,11 +69,11 @@
           <span class="hidden md:inline">Light</span>
         } @else {
           <svg
-            class="h-4 w-4 shrink-0"
+            class="h-3.5 w-3.5 shrink-0"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2.4"
+            stroke-width="2"
             aria-hidden="true"
           >
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
@@ -112,19 +82,31 @@
         }
       </button>
 
+      <!-- Coral Fork CTA Pill (far right, mirrors "Let's build ↗") -->
+      <a
+        [href]="config.forkUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Fork Repository on GitHub"
+        class="inline-flex items-center gap-1 rounded-full bg-[#E8543E] px-4 py-1.5 text-xs font-bold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#d94832]"
+      >
+        <span>Fork</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
       <!-- Mobile Menu Toggle -->
       <button
         type="button"
         (click)="toggleMobileMenu()"
         aria-label="Toggle Navigation Menu"
-        class="nb-btn inline-flex cursor-pointer items-center justify-center bg-white p-1.5 text-black lg:hidden dark:bg-[#13161F] dark:text-white"
+        class="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#122D54]/30 p-1.5 text-[#122D54] lg:hidden dark:border-[#F5F1DF]/30 dark:text-[#F5F1DF]"
       >
         @if (mobileMenuOpen()) {
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         } @else {
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M3 6h18M3 12h18M3 18h18" />
           </svg>
         }
@@ -136,15 +118,15 @@
   @if (mobileMenuOpen()) {
     <nav
       aria-label="Mobile Navigation"
-      class="flex flex-col border-t-[3px] border-black bg-white p-3 lg:hidden dark:border-zinc-200 dark:bg-[#13161F]"
+      class="mx-auto flex max-w-[1140px] flex-col gap-1 border-t border-[#122D54]/10 px-5 py-3 lg:hidden dark:border-[#F5F1DF]/10"
     >
       @for (item of navItems; track item.path) {
         <a
           [routerLink]="item.path"
           (click)="closeMobileMenu()"
-          routerLinkActive="bg-[#B8F23F] text-black"
+          routerLinkActive="bg-[#F4DA6C] text-[#122D54]"
           [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-          class="border-b-2 border-black/15 px-3 py-2.5 text-xs font-extrabold tracking-wider text-black uppercase last:border-b-0 dark:border-zinc-700 dark:text-zinc-100"
+          class="rounded-xl px-3.5 py-2 text-xs font-bold text-[#122D54] dark:text-[#F5F1DF]"
         >
           {{ item.label }}
         </a>

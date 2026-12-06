@@ -12,4 +12,10 @@ export class Footer {
   readonly config = SITE_CONFIG;
   readonly theme = inject(ThemeService);
   readonly currentYear = new Date().getFullYear();
+
+  scrollToTop(): void {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 }
